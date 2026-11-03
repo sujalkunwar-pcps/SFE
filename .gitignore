@@ -19,26 +19,14 @@ database/*
 *.sqlite
 *.sqlite3
 
-# Ignore all working markdown documentation files except approved assessment docs
+# Documentation
 *.md
 **/*.md
 !README.md
 !/README.md
-!COURSEWORK_DEFENSE_QUESTIONS.md
-!/COURSEWORK_DEFENSE_QUESTIONS.md
-!TEACHER_DEMO_GUIDE.md
-!/TEACHER_DEMO_GUIDE.md
-!CODE_FLOW_EXPLAINED.md
-!/CODE_FLOW_EXPLAINED.md
-!CRITICAL_EVALUATION_RUBRIC.md
-!/CRITICAL_EVALUATION_RUBRIC.md
-!ASSIGNMENT_MARKING_GUIDE.md
-!/ASSIGNMENT_MARKING_GUIDE.md
-!MARKING_EVALUATION_AND_IMPROVEMENTS.md
-!/MARKING_EVALUATION_AND_IMPROVEMENTS.md
-!VIDEO_PRESENTATION_SCRIPT.md
-!/VIDEO_PRESENTATION_SCRIPT.md
-docs/
+!docs/*.md
+docs/*
+!docs/*.md
 
 # Logs & Temporary Files
 logs/
