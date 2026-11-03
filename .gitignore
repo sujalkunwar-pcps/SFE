@@ -36,6 +36,8 @@ database/*
 !/ASSIGNMENT_MARKING_GUIDE.md
 !MARKING_EVALUATION_AND_IMPROVEMENTS.md
 !/MARKING_EVALUATION_AND_IMPROVEMENTS.md
+!VIDEO_PRESENTATION_SCRIPT.md
+!/VIDEO_PRESENTATION_SCRIPT.md
 docs/
 
 # Logs & Temporary Files
@@ -48,6 +50,8 @@ yarn-error.log*
 Tasks/
 *.zip
 *.pdf
+*.docx
+receipt-*.txt
 
 # OS and Editor metadata
 .DS_Store
