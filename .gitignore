@@ -24,9 +24,10 @@ database/*
 **/*.md
 !README.md
 !/README.md
-!docs/*.md
-docs/*
-!docs/*.md
+!docs/03_Documentation/**
+!docs/03_Documentation/*.md
+!docs/03_Documentation/*.pdf
+docs/extras/
 
 # Logs & Temporary Files
 logs/
