@@ -20,12 +20,25 @@ export const challengeRepository = {
   },
 
   async findActiveByUser(userId) {
-    return db.get(
+    const row = await db.get(
       `SELECT * FROM challenges
-       WHERE user_id = ? AND is_completed = 0 AND expires_at > CURRENT_TIMESTAMP
+       WHERE user_id = ? AND is_completed = 0
        ORDER BY created_at DESC LIMIT 1`,
       [userId]
     );
+
+    if (!row) return null;
+
+    // Use JavaScript Date object for reliable cross-database comparison (handles ISO string vs SQL string)
+    const now = new Date();
+    const expiresAt = new Date(row.expires_at);
+    if (now >= expiresAt) {
+      // Auto-expire challenge so it is never returned or reused again
+      await this.markCompleted(row.id);
+      return null;
+    }
+
+    return row;
   },
 
   async markCompleted(id) {

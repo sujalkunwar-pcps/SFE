@@ -8,7 +8,8 @@ export const gameController = {
   async getChallenge(req, res, next) {
     try {
       const sessionId = req.query.sessionId || null;
-      const challenge = await gameService.startChallenge(req.user.id, sessionId);
+      const forceNew = req.query.force === 'true' || req.body?.force === true;
+      const challenge = await gameService.startChallenge(req.user.id, sessionId, forceNew);
 
       res.status(200).json({
         success: true,

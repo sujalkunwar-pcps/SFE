@@ -13,12 +13,14 @@ export class GameService {
   /**
    * Starts a new puzzle challenge for the authenticated user.
    */
-  async startChallenge(userId, gameSessionId = null) {
-    // Check for an existing unexpired, incomplete challenge first to prevent spamming
-    const existing = await challengeRepository.findActiveByUser(userId);
-    if (existing) {
-      logger.info(`Reusing active challenge [${existing.id}] for user [${userId}]`);
-      return challengeRepository.toPublic(existing);
+  async startChallenge(userId, gameSessionId = null, forceNew = false) {
+    // Check for an existing unexpired, incomplete challenge first to prevent spamming (unless forceNew is requested)
+    if (!forceNew) {
+      const existing = await challengeRepository.findActiveByUser(userId);
+      if (existing) {
+        logger.info(`Reusing active challenge [${existing.id}] for user [${userId}]`);
+        return challengeRepository.toPublic(existing);
+      }
     }
 
     // Fetch new challenge from Banana API
@@ -90,6 +92,7 @@ export class GameService {
     const now = new Date();
     const expiresAt = new Date(challenge.expires_at);
     if (now > expiresAt) {
+      await challengeRepository.markCompleted(challengeId);
       const err = new Error('Challenge has expired. Please request a new puzzle.');
       err.status = 410; // HTTP 410 Gone
       throw err;

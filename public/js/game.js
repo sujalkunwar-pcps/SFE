@@ -50,10 +50,10 @@ class GameEngine {
     this.submitBtn?.addEventListener('click', () => this.handleAnswerSubmit());
 
     // Next Puzzle Button
-    this.nextBtn?.addEventListener('click', () => this.loadNewChallenge());
+    this.nextBtn?.addEventListener('click', () => this.loadNewChallenge(true));
 
     // Retry Button on error
-    document.getElementById('retryBtn')?.addEventListener('click', () => this.loadNewChallenge());
+    document.getElementById('retryBtn')?.addEventListener('click', () => this.loadNewChallenge(true));
 
     // Interactive Number Pad (0-9)
     this.numpadButtons.forEach(btn => {
@@ -106,7 +106,7 @@ class GameEngine {
     }
   }
 
-  async loadNewChallenge() {
+  async loadNewChallenge(force = false) {
     this.resetChallengeState();
 
     try {
@@ -114,7 +114,7 @@ class GameEngine {
       this.puzzleImage.style.display = 'none';
       this.puzzleError.style.display = 'none';
 
-      const res = await api.post('/api/game/challenges');
+      const res = await api.post('/api/game/challenges', force ? { force: true } : {});
       if (res.success && res.challenge) {
         this.currentChallenge = res.challenge;
 
@@ -248,6 +248,11 @@ class GameEngine {
       this.isSubmitting = false;
       this.submitBtn.disabled = false;
       this.answerInput.disabled = false;
+
+      // If challenge expired (410), automatically load a fresh challenge
+      if (err.message && err.message.toLowerCase().includes('expired')) {
+        setTimeout(() => this.loadNewChallenge(true), 1200);
+      }
     }
   }
 }
