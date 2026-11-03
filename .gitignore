@@ -39,6 +39,7 @@ yarn-error.log*
 Tasks/
 *.zip
 *.pdf
+!docs/03_Documentation/*.pdf
 *.docx
 receipt-*.txt
 
